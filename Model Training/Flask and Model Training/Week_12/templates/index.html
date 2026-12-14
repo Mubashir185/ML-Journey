@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Classification Predictor</title>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --bg-gradient: linear-gradient(135deg, #f3f4f6 0%, #e0e7ff 100%);
+            --card-bg: #ffffff;
+            --text-main: #111827;
+            --text-muted: #6b7280;
+            --border: #d1d5db;
+            --success-bg: #ecfdf5;
+            --success-border: #a7f3d0;
+            --success-text: #065f46;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #991b1b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .header p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #374151;
+        }
+
+        .range-hint {
+            font-weight: 400;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 12px 14px;
+            font-size: 1rem;
+            font-family: inherit;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 13px;
+            margin-top: 6px;
+            background-color: var(--primary);
+            color: #ffffff;
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: inherit;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button[type="submit"]:hover {
+            background-color: var(--primary-hover);
+        }
+
+        button[type="submit"]:active {
+            transform: scale(0.99);
+        }
+
+        .alert {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 10px;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .alert-success {
+            background-color: var(--success-bg);
+            border: 1px solid var(--success-border);
+            color: var(--success-text);
+            text-align: center;
+        }
+
+        .alert-success .label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-weight: 600;
+            opacity: 0.85;
+            margin-bottom: 4px;
+        }
+
+        .alert-success .value {
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .meta-list {
+            list-style: none;
+            font-size: 0.875rem;
+            line-height: 1.6;
+            border-top: 1px solid var(--success-border);
+            padding-top: 10px;
+            text-align: left;
+        }
+
+        .alert-error {
+            background-color: var(--error-bg);
+            border: 1px solid var(--error-border);
+            color: var(--error-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>Fruit Classifier</h1>
+            <p>Enter fruit characteristics to predict Lemon, Orange, or Apple</p>
+        </div>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="sweetness">
+                    <span>Sweetness</span>
+                    <span class="range-hint">0 – 10</span>
+                </label>
+                <input type="number" id="sweetness" name="sweetness" min="0" max="10" step="any" placeholder="e.g., 3" value="{{ request.form.get('sweetness', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="sourness">
+                    <span>Sourness</span>
+                    <span class="range-hint">0 – 10</span>
+                </label>
+                <input type="number" id="sourness" name="sourness" min="0" max="10" step="any" placeholder="e.g., 8" value="{{ request.form.get('sourness', '') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="weight_g">
+                    <span>Weight (g)</span>
+                    <span class="range-hint">50 – 300</span>
+                </label>
+                <input type="number" id="weight_g" name="weight_g" min="50" max="300" step="any" placeholder="e.g., 100" value="{{ request.form.get('weight_g', '') }}" required>
+            </div>
+
+            <button type="submit">Predict Result</button>
+        </form>
+
+        {% if error %}
+            <div class="alert alert-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        {% if result is not none and result != "" %}
+            <div class="alert alert-success">
+                <div class="label">Predicted Fruit</div>
+                <div class="value">{{ result }}</div>
+                <ul class="meta-list">
+                    {% if entered %}
+                        <li><strong>Sweetness:</strong> {{ entered.sweetness }}</li>
+                        <li><strong>Sourness:</strong> {{ entered.sourness }}</li>
+                        <li><strong>Weight:</strong> {{ entered.weight_g }} g</li>
+                    {% else %}
+                        <li><strong>Sweetness:</strong> {{ request.form.get('sweetness', '') }}</li>
+                        <li><strong>Sourness:</strong> {{ request.form.get('sourness', '') }}</li>
+                        <li><strong>Weight:</strong> {{ request.form.get('weight_g', '') }} g</li>
+                    {% endif %}
+                    {% if accuracy %}
+                        <li><strong>Model Test Accuracy:</strong> {{ accuracy }}</li>
+                    {% endif %}
+                </ul>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
